@@ -166,6 +166,22 @@ jobs:
             pacstall -Qa "${package_name}#${PRNUM}@github:${GITHUB_REPOSITORY}" || exit 1
             echo "::endgroup::"
           done
+      - name: Start loadcap and run one job
+        if: steps.changes.outputs.pacscripts == 'true'
+        shell: sudo -E -u dio bash {0}
+        env:
+          HOME: /home/dio
+        run: |
+          set -euo pipefail
+          cd /
+          test "$(command -v loadcap)" = /usr/bin/loadcap
+          test "$(python3 -c 'import loadcap; print(loadcap.__file__)')" = /usr/lib/python3/dist-packages/loadcap/__init__.py
+          loadcap --version
+          loadcap start
+          loadcap run -- echo job-ran | grep -x job-ran
+          curl -fsS http://127.0.0.1:7777/ | grep -i '<title>'
+          loadcap status
+          loadcap shutdown
       - name: Output Package Trees
         if: steps.changes.outputs.pacscripts == 'true'
         shell: sudo -E -u dio bash {0}

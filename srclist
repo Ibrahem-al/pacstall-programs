@@ -9253,6 +9253,27 @@ pkgbase = lmms-git
 
 pkgname = lmms-git
 ---
+pkgbase = loadcap
+	pkgver = 0.5.1
+	pkgdesc = Queue for heavy commands from parallel AI coding agents
+	url = https://github.com/Ibrahem-al/loadcap
+	arch = all
+	depends = python3>=3.9
+	depends = python3-fastapi>=0.110
+	depends = python3-psutil>=5.9
+	depends = python3-uvicorn>=0.29
+	makedepends = python3-build
+	makedepends = python3-hatchling>=1.18
+	makedepends = python3-installer
+	license = Apache-2.0
+	license = MIT
+	maintainer = Ibrahem-al <208964588+Ibrahem-al@users.noreply.github.com>
+	repology = project: loadcap
+	source = https://github.com/Ibrahem-al/loadcap/releases/download/v0.5.1/loadcap-0.5.1.tar.gz
+	sha256sums = b93d743b34c68e88b8f878e25e1d657ab255492c7c0fd7e2e73a79f23070190e
+
+pkgname = loadcap
+---
 pkgbase = lrz-syncshare-deb
 	gives = lrz-sync-share
 	pkgver = 26.1.100
